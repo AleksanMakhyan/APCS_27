@@ -1,19 +1,16 @@
-/*
- *	Author:  
- *  Date: 
-*/
-
-import pkg.*;
 import java.util.Scanner;
-import java.util.Random;
-
 
 class starter {
-	public static void main(String args[]) {
-		// Your code goes below here
-		BaseClass test = new BaseClass();
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
 
+        System.out.print("Enter your first and last name: ");
+        String fullName = sc.nextLine().trim();
 
-		
-	}
+        int space = fullName.indexOf(" ");
+        String lastName = fullName.substring(space + 1);
+
+        System.out.println(lastName);
+        sc.close();
+    }
 }
