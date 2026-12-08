@@ -2,34 +2,55 @@ import java.util.*;
 import java.io.*;
 
 class starter {
-	public static void main(String args[]) throws Exception {
-		//Creating File instance to reference text file in Java
-        File text = new File("./passwords.txt");			// This file must be in the same folder as your java/class files.
-     
-        //Creating Scanner instance to read File in Java
-        Scanner numLines = new Scanner(text);			// Scanner for counting number of lines
-        Scanner sc = new Scanner(text);					// New Scanner for taking in the lines.
-     
-	 	// Count number of lines in text file.
-		int count = 0; 
-        while(numLines.hasNextLine()){		//Checks if there's a nextLine, breaks if none found.
-			numLines.nextLine();
-            count++;
-        }  
-		
-		String [] passwords = new String[count];		// This is the array you will be using.
+    public static void main(String[] args) throws FileNotFoundException {
+        File text = new File("./passwords.txt");
 
-        //Reading each line of the file using Scanner class
-		int i = 0;
-        while(sc.hasNextLine()){		//Checks if there's a nextLine, breaks if none found.
-            String line = sc.nextLine();
-            passwords[i] = line;
-			i++;
-        }  
+        int count = 0;
+        try (Scanner numLines = new Scanner(text)) {
+            while (numLines.hasNextLine()) {
+                numLines.nextLine();
+                count++;
+            }
+        }
 
-		/* ----------------------------------------------------------------------------------------- */
-		// Start here, use the array passwords
+        String[] passwords = new String[count];
+        try (Scanner sc = new Scanner(text)) {
+            int i = 0;
+            while (sc.hasNextLine()) {
+                passwords[i] = sc.nextLine();
+                i++;
+            }
+        }
 
-		
-	}
+        int level1 = 0;
+        int level2 = 0;
+        int level3 = 0;
+        String[] symbols = {"!", "@", "#", "$", "%", "^", "&", "*"};
+
+        for (String password : passwords) {
+            boolean longEnough = password.length() >= 8;
+            boolean hasSymbol = false;
+
+            for (String symbol : symbols) {
+                if (password.contains(symbol)) {
+                    hasSymbol = true;
+                    break;
+                }
+            }
+
+            if (longEnough) {
+                level1++;
+            }
+            if (hasSymbol) {
+                level2++;
+            }
+            if (longEnough && hasSymbol) {
+                level3++;
+            }
+        }
+
+        System.out.println("Level 1: " + level1);
+        System.out.println("Level 2: " + level2);
+        System.out.println("Level 3: " + level3);
+    }
 }
